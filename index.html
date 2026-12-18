@@ -3,6 +3,112 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Casino — Slots</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:#090909;color:#f5d477;
+ font-family:Arial,sans-serif;text-align:center;padding:25px 15px;
+}
+h1{font-size:34px;color:#f6d36d;margin:15px}
+.subtitle{color:#aaa}
+.game{
+ max-width:430px;margin:30px auto;padding:25px 18px;
+ background:linear-gradient(145deg,#242018,#090909);
+ border:2px solid #b78b32;border-radius:20px;
+ box-shadow:0 0 25px #b78b3240;
+}
+.balance{font-size:20px;margin:20px}
+.reels{display:flex;justify-content:center;gap:12px;margin:25px 0}
+.reel{
+ width:85px;height:90px;background:#fff8e6;color:#17120a;
+ border:3px solid #d7ad50;border-radius:12px;
+ display:grid;place-items:center;font-size:48px;
+}
+button{
+ background:linear-gradient(135deg,#f8df8b,#b88725);
+ border:0;border-radius:12px;padding:16px 35px;
+ color:#171006;font-weight:bold;font-size:18px;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+#message{min-height:45px;margin-top:20px;font-size:18px}
+.note{font-size:12px;color:#999;margin-top:25px}
+</style>
+</head>
+<body>
+<h1>♛ LUCKY CASINO ♛</h1>
+<p class="subtitle">SLOTS • DEMO GAME</p>
+
+<div class="game">
+ <h2>🎰 СЛОТЫ</h2>
+ <div class="balance">Виртуальные очки: <span id="balance">1000</span></div>
+
+ <div class="reels">
+  <div class="reel" id="r1">🍒</div>
+  <div class="reel" id="r2">💎</div>
+  <div class="reel" id="r3">⭐</div>
+ </div>
+
+ <button id="spin" onclick="spin()">КРУТИТЬ</button>
+ <div id="message">Удачи! ✨</div>
+</div>
+
+<p class="note">Развлекательная демо-игра. Очки виртуальные, не имеют денежной стоимости.</p>
+
+<script>
+let balance=1000;
+let spinning=false;
+const symbols=["🍒","💎","⭐","7️⃣","🔔"];
+
+function spin(){
+ if(spinning)return;
+ spinning=true;
+ const button=document.getElementById("spin");
+ const message=document.getElementById("message");
+ button.disabled=true;
+
+ const reels=[
+  document.getElementById("r1"),
+  document.getElementById("r2"),
+  document.getElementById("r3")
+ ];
+
+ const result=reels.map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
+
+ let ticks=0;
+ const timer=setInterval(()=>{
+  reels.forEach(r=>r.textContent=symbols[Math.floor(Math.random()*symbols.length)]);
+  ticks++;
+  if(ticks>=12){
+   clearInterval(timer);
+   reels.forEach((r,i)=>r.textContent=result[i]);
+
+   if(result.every(s=>s===result[0])){
+    balance+=100;
+    message.textContent="✨ Три совпадения! +100 очков";
+   }else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2]){
+    balance+=20;
+    message.textContent="⭐ Есть совпадение! +20 очков";
+   }else{
+    message.textContent="Попробуй ещё раз!";
+   }
+
+   document.getElementById("balance").textContent=balance;
+   spinning=false;
+   button.disabled=false;
+  }
+ },100);
+}
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lucky Casino</title>
 <style>
