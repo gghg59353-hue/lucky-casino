@@ -146,14 +146,38 @@ function spin(){
 }
 </script>
 
-function showGame(game){
-  const titles = {
-    slots: "🎰 Слоты",
-    wheel: "🎡 Колесо фортуны",
-    blackjack: "🃏 Блэкджек",
-    roulette: "🎯 Рулетка"
-  };
+function showGame(game) {
+  const slots = document.querySelector(".game");
+  const other = document.getElementById("otherGames");
 
+  if (!slots || !other) return;
+
+  if (game === "slots") {
+    slots.style.display = "block";
+    other.style.display = "none";
+    return;
+  }
+
+  slots.style.display = "none";
+  other.style.display = "block";
+
+  const title = document.getElementById("gameTitle");
+  const wheel = document.getElementById("wheel");
+  const button = document.getElementById("wheelButton");
+  const result = document.getElementById("wheelResult");
+
+  if (game === "wheel") {
+    title.textContent = "🎡 Колесо фортуны";
+    wheel.style.display = "grid";
+    button.style.display = "inline-block";
+    result.style.display = "block";
+  } else {
+    title.textContent = game === "blackjack" ? "🃏 Блэкджек" : "🎯 Рулетка";
+    wheel.style.display = "none";
+    button.style.display = "none";
+    result.style.display = "none";
+  }
+}
   const slots = document.querySelector(".game");
   const other = document.getElementById("otherGames");
   const title = document.getElementById("gameTitle");
