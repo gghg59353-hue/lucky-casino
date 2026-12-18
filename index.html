@@ -145,7 +145,6 @@ function spin(){
  },100);
 }
 </script>
-
 function showGame(game) {
   const slots = document.querySelector(".game");
   const other = document.getElementById("otherGames");
@@ -157,15 +156,12 @@ function showGame(game) {
     other.style.display = "none";
     return;
   }
-
   slots.style.display = "none";
   other.style.display = "block";
-
   const title = document.getElementById("gameTitle");
   const wheel = document.getElementById("wheel");
   const button = document.getElementById("wheelButton");
   const result = document.getElementById("wheelResult");
-
   if (game === "wheel") {
     title.textContent = "🎡 Колесо фортуны";
     wheel.style.display = "grid";
@@ -184,17 +180,14 @@ function showGame(game) {
   const description = document.getElementById("gameDescription");
   const wheel = document.getElementById("wheel");
   const wheelButton = document.getElementById("wheelButton");
-
   if(game === "slots"){
     slots.style.display = "block";
     other.style.display = "none";
     return;
   }
-
   slots.style.display = "none";
   other.style.display = "block";
   title.textContent = titles[game] || "Игра";
-
   if(game === "wheel"){
     wheel.style.display = "grid";
     wheelButton.style.display = "inline-block";
@@ -206,32 +199,25 @@ function showGame(game) {
     description.textContent = "Скоро появится демо-игра!";
   }
 }
-
-
   if(game==="slots"){
     document.getElementById("otherGames").style.display="none";
     document.querySelector(".game").style.display="block";
     return;
   }
-
   document.querySelector(".game").style.display="none";
   document.getElementById("otherGames").style.display="block";
   document.getElementById("gameTitle").textContent=titles[game];
   document.getElementById("gameDescription").textContent=
     "Скоро здесь появится демо-игра с виртуальными очками!";
 }
-
 let wheelBalance = 1000;
 let wheelBusy = false;
-
 function spinWheel() {
   if (wheelBusy) return;
-
   wheelBusy = true;
   const wheel = document.getElementById("wheel");
   const button = document.getElementById("wheelButton");
   const result = document.getElementById("wheelResult");
-
   button.disabled = true;
   result.textContent = "Колесо вращается...";
 
