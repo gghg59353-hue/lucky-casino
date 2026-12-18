@@ -39,8 +39,12 @@ button:disabled{opacity:.5}
 </head>
 <body>
 <h1>♛ LUCKY CASINO ♛</h1>
-<p class="subtitle">SLOTS • DEMO GAME</p>
-
+<div class="menu">
+  <button onclick="showGame('slots')">🎰 Слоты</button>
+  <button onclick="showGame('wheel')">🎡 Колесо фортуны</button>
+  <button onclick="showGame('blackjack')">🃏 Блэкджек</button>
+  <button onclick="showGame('roulette')">🎯 Рулетка</button>
+</div>
 <div class="game">
  <h2>🎰 СЛОТЫ</h2>
  <div class="balance">Виртуальные очки: <span id="balance">1000</span></div>
