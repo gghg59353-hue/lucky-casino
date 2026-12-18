@@ -58,11 +58,31 @@ button:disabled{opacity:.5}
   <button onclick="showGame('roulette')">🎯 Рулетка</button>
 </div>
 <div class="game">
-  <div id="otherGames" style="display:none">
+
+<div id="otherGames" style="display:none">
   <div class="game">
-    <h2 id="gameTitle">Игра</h2>
-    <p id="gameDescription"></p>
-    <button onclick="showGame('slots')">← Назад к слотам</button>
+    <h2 id="gameTitle">🎡 Колесо фортуны</h2>
+    <div id="wheel" style="
+      width:230px;height:230px;margin:25px auto;
+      border-radius:50%;
+      border:8px solid #d7ad50;
+      background:conic-gradient(
+        #f5d477 0deg 45deg,
+        #292016 45deg 90deg,
+        #f5d477 90deg 135deg,
+        #292016 135deg 180deg,
+        #f5d477 180deg 225deg,
+        #292016 225deg 270deg,
+        #f5d477 270deg 315deg,
+        #292016 315deg 360deg
+      );
+      display:grid;place-items:center;
+      font-size:48px;
+    ">⭐</div>
+    <p id="wheelResult">Крути колесо и получи виртуальный бонус!</p>
+    <button id="wheelButton" onclick="spinWheel()">КРУТИТЬ</button>
+    <p>Виртуальные очки: <span id="wheelBalance">1000</span></p>
+    <button onclick="showGame('slots')">← Назад</button>
   </div>
 </div>
  <h2>🎰 СЛОТЫ</h2>
@@ -145,5 +165,36 @@ function showGame(game){
   document.getElementById("gameDescription").textContent=
     "Скоро здесь появится демо-игра с виртуальными очками!";
 }
+
+let wheelBalance = 1000;
+let wheelBusy = false;
+
+function spinWheel() {
+  if (wheelBusy) return;
+
+  wheelBusy = true;
+  const wheel = document.getElementById("wheel");
+  const button = document.getElementById("wheelButton");
+  const result = document.getElementById("wheelResult");
+
+  button.disabled = true;
+  result.textContent = "Колесо вращается...";
+
+  const bonus = [10, 20, 30, 50, 100, 150, 200, 300];
+  const prize = bonus[Math.floor(Math.random() * bonus.length)];
+
+  wheel.style.transition = "transform 3s ease-out";
+  wheel.style.transform =
+    "rotate(" + (1440 + Math.random() * 360) + "deg)";
+
+  setTimeout(() => {
+    wheelBalance += prize;
+    document.getElementById("wheelBalance").textContent = wheelBalance;
+    result.textContent = "✨ Твой виртуальный бонус: +" + prize;
+    button.disabled = false;
+    wheelBusy = false;
+  }, 3000);
+}
+
 </body>
 </html>
