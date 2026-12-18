@@ -145,13 +145,44 @@ function spin(){
  },100);
 }
 </script>
+
 function showGame(game){
-  const titles={
-    slots:"🎰 Слоты",
-    wheel:"🎡 Колесо фортуны",
-    blackjack:"🃏 Блэкджек",
-    roulette:"🎯 Рулетка"
+  const titles = {
+    slots: "🎰 Слоты",
+    wheel: "🎡 Колесо фортуны",
+    blackjack: "🃏 Блэкджек",
+    roulette: "🎯 Рулетка"
   };
+
+  const slots = document.querySelector(".game");
+  const other = document.getElementById("otherGames");
+  const title = document.getElementById("gameTitle");
+  const description = document.getElementById("gameDescription");
+  const wheel = document.getElementById("wheel");
+  const wheelButton = document.getElementById("wheelButton");
+
+  if(game === "slots"){
+    slots.style.display = "block";
+    other.style.display = "none";
+    return;
+  }
+
+  slots.style.display = "none";
+  other.style.display = "block";
+  title.textContent = titles[game] || "Игра";
+
+  if(game === "wheel"){
+    wheel.style.display = "grid";
+    wheelButton.style.display = "inline-block";
+    description.style.display = "none";
+  } else {
+    wheel.style.display = "none";
+    wheelButton.style.display = "none";
+    description.style.display = "block";
+    description.textContent = "Скоро появится демо-игра!";
+  }
+}
+
 
   if(game==="slots"){
     document.getElementById("otherGames").style.display="none";
