@@ -58,6 +58,13 @@ button:disabled{opacity:.5}
   <button onclick="showGame('roulette')">🎯 Рулетка</button>
 </div>
 <div class="game">
+  <div id="otherGames" style="display:none">
+  <div class="game">
+    <h2 id="gameTitle">Игра</h2>
+    <p id="gameDescription"></p>
+    <button onclick="showGame('slots')">← Назад к слотам</button>
+  </div>
+</div>
  <h2>🎰 СЛОТЫ</h2>
  <div class="balance">Виртуальные очки: <span id="balance">1000</span></div>
 
@@ -118,5 +125,25 @@ function spin(){
  },100);
 }
 </script>
+function showGame(game){
+  const titles={
+    slots:"🎰 Слоты",
+    wheel:"🎡 Колесо фортуны",
+    blackjack:"🃏 Блэкджек",
+    roulette:"🎯 Рулетка"
+  };
+
+  if(game==="slots"){
+    document.getElementById("otherGames").style.display="none";
+    document.querySelector(".game").style.display="block";
+    return;
+  }
+
+  document.querySelector(".game").style.display="none";
+  document.getElementById("otherGames").style.display="block";
+  document.getElementById("gameTitle").textContent=titles[game];
+  document.getElementById("gameDescription").textContent=
+    "Скоро здесь появится демо-игра с виртуальными очками!";
+}
 </body>
 </html>
